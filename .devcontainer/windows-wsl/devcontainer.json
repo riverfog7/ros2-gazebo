@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+
+  "name": "ros2-gazebo-wslg-hwgl",
+
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "../.."
+  },
+
+  "remoteUser": "root",
+  "containerUser": "root",
+
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "${localEnv:PULSE_SERVER}",
+
+    "LD_LIBRARY_PATH": "/usr/lib/wsl/lib:${containerEnv:LD_LIBRARY_PATH}",
+    "GALLIUM_DRIVER": "d3d12",
+    "MESA_LOADER_DRIVER_OVERRIDE": "d3d12",
+    "MESA_D3D12_DEFAULT_ADAPTER_NAME": "NVIDIA",
+    "LIBGL_ALWAYS_SOFTWARE": "0",
+
+    "QT_X11_NO_MITSHM": "1",
+    "NO_AT_BRIDGE": "1"
+  },
+
+  "remoteEnv": {
+    "DISPLAY": "${containerEnv:DISPLAY}",
+    "WAYLAND_DISPLAY": "${containerEnv:WAYLAND_DISPLAY}",
+    "XDG_RUNTIME_DIR": "${containerEnv:XDG_RUNTIME_DIR}",
+    "PULSE_SERVER": "${containerEnv:PULSE_SERVER}",
+    "LD_LIBRARY_PATH": "${containerEnv:LD_LIBRARY_PATH}",
+  },
+
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=/mnt/wslg,target=/mnt/wslg,type=bind",
+    "source=/usr/lib/wsl,target=/usr/lib/wsl,type=bind,readonly"
+  ],
+
+  "runArgs": [
+    "--device=/dev/dxg"
+  ]
+}
